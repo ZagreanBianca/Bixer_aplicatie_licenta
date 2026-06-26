@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Bixer.Mobile.HomePage"
+             Title="">
+    <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
+
+        <Label Text="Your favorite place to follow your dreams ✨" 
+           FontSize="24" 
+           FontAttributes="Italic" 
+           HorizontalOptions="Center" 
+           TextColor="CadetBlue" Margin="0,0,0,20"/>
+        
+            <Button Text="Profilul meu👤" 
+        Clicked="OnGoToProfileClicked"
+        BackgroundColor="CadetBlue" 
+        FontSize="20"
+        TextColor="White"
+        HeightRequest="45"
+        CornerRadius="20"/>
+
+
+        <Button Text="Search my dream job 🔎 " 
+            Clicked="OnGoToSearchClicked"
+            BackgroundColor="CadetBlue" 
+            FontSize="20"
+            TextColor="White"
+            HeightRequest="45"
+            CornerRadius="20"/>
+
+
+        <Button Text="Profitability index 💹"
+            Clicked="OnProfitabilityClicked"
+            BackgroundColor="CadetBlue"
+                FontSize="20"
+            TextColor="White"
+            CornerRadius="20"
+            HeightRequest="45"
+            />
+
+        <Button Text="Logout☹️" 
+            Clicked="OnLogoutClicked"
+            BackgroundColor="DarkRed"
+                 FontSize="20"
+            TextColor="White"
+            HeightRequest="45"
+            CornerRadius="20"
+            Margin="0,40,0,0"/>
+
+        </VerticalStackLayout>
+</ContentPage>

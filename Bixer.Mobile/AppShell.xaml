@@ -1,0 +1,28 @@
+<Shell
+    x:Class="Bixer.Mobile.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Bixer.Mobile"
+    Shell.FlyoutBehavior="Flyout">
+
+    <ShellContent
+        Title=""
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage"
+        FlyoutItemIsVisible="False"/>
+    <ShellContent
+        Title=""
+        ContentTemplate="{DataTemplate local:HomePage}"
+        Route="HomePage" />
+
+    <FlyoutItem Title="">
+        <ShellContent ContentTemplate="{DataTemplate local:SearchJobPage}" Route="SearchJobPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="">
+        <ShellContent ContentTemplate="{DataTemplate local:ProfilePage}" Route="ProfilePage" />
+    </FlyoutItem>
+
+    <MenuItem Text="Deconectare" Clicked="OnLogoutClicked" />
+
+</Shell>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Bixer.Mobile.ProfitabilityPage"
+             Title="It' s worth it?"
+             BackgroundColor="{StaticResource Secondary}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Domain/ Skill"
+                   FontSize="20"
+                   TextColor="CadetBlue"
+                   FontAttributes="Bold"
+                   />
+
+            <HorizontalStackLayout Spacing="20">
+                <Entry x:Name="JobEntry"
+                       Placeholder="Ex: Java, Nursing, Driver..."
+                       WidthRequest="250"
+                       BackgroundColor="White"
+                       TextColor="Black"/>
+
+                <Button Text="Analysis"
+                        Clicked="OnAnalyzeAllClicked"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="Grey"/>
+            </HorizontalStackLayout>
+
+            <ActivityIndicator x:Name="LoadingIndicator"
+                               IsVisible="False"
+                               IsRunning="False"
+                               Color="{StaticResource Primary}"
+                               HeightRequest="50"/>
+
+            <!-- Replaced Separator with BoxView for compatibility -->
+            <BoxView HeightRequest="1" Color="Gray" HorizontalOptions="FillAndExpand" />
+
+            <Grid ColumnDefinitions="100, 80, 80, 120, 180, 80, 80" Padding="10" BackgroundColor="#222">
+                <Label Text="Țară" FontAttributes="Bold" TextColor="White"/>
+                <Label Grid.Column="1" Text="Min Brut" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                <Label Grid.Column="2" Text="Max Brut" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                <Label Grid.Column="3" Text="Taxes (Val)" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                <Label Grid.Column="4" Text="Cost of living (details)" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                <Label Grid.Column="5" Text="Net (€)" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                <Label Grid.Column="6" Text="Index of profitability" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+            </Grid>
+
+            <CollectionView ItemsSource="{Binding AnalysisResults}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame HasShadow="False" BorderColor="CadetBlue" Margin="0,1" Padding="10">
+                            <Grid ColumnDefinitions="100, 80, 80, 120, 180, 80, 80">
+                                <Label Text="{Binding CountryName}" FontAttributes="Bold" VerticalOptions="Center"/>
+
+                                <Label Grid.Column="1" Text="{Binding MinSalaryDisplay}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                <Label Grid.Column="2" Text="{Binding MaxSalaryDisplay}" HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                                <Label Grid.Column="3" Text="{Binding TaxInfo}" FontSize="12" HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                                <Label Grid.Column="4" Text="{Binding CostOfLivingDetail}" FontSize="11" HorizontalOptions="Center" VerticalOptions="Center" TextColor="#555"/>
+
+                                <Label Grid.Column="5" Text="{Binding MonthlyNetEuro, StringFormat='{0:N0} €'}" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                                <Frame Grid.Column="6" BackgroundColor="{Binding StatusColor}" Padding="2" CornerRadius="4">
+                                    <Label Text="{Binding ProfitIndex, StringFormat='{0:F0}%'}" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                </Frame>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Back to home" TextColor="White"
+                    Clicked="OnHomeClicked"
+                    Margin="0,20,0,0"
+                    BackgroundColor="Grey"
+                    BorderColor="White"
+                    BorderWidth="1"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

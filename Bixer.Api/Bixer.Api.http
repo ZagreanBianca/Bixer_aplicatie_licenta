@@ -1,0 +1,6 @@
+@Bixer.Api_HostAddress = http://localhost:5078
+
+GET {{Bixer.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

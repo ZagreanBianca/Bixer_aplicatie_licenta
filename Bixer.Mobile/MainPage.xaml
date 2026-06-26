@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Bixer.Mobile.MainPage"
+             BackgroundColor="White">
+
+    <VerticalStackLayout Spacing="25" Padding="30" VerticalOptions="Center" HorizontalOptions="Center">
+
+        <Label Text="Welcome on Bixer!" 
+               FontSize="32" 
+               TextColor="CadetBlue" 
+               FontAttributes="Bold" 
+               HorizontalOptions="Center" />
+
+        <Entry x:Name="EmailEntry" 
+               Placeholder="Your email" 
+               PlaceholderColor="Gray"
+               TextColor="Black"
+               WidthRequest="300"
+               Keyboard="Email"
+               IsSpellCheckEnabled="True"
+               />
+
+        <Entry x:Name="PasswordEntry" 
+               Placeholder="Password" 
+               IsPassword="True" 
+               PlaceholderColor="Gray"
+               TextColor="Black"
+               WidthRequest="300" />
+
+        <Button Text="Log in" 
+                Clicked="OnLoginClicked" 
+                BackgroundColor="CadetBlue" 
+                TextColor="White" 
+                WidthRequest="200" />
+
+        <Button Text="Don't have an account? Sign in" 
+                Clicked="OnGoToRegisterClicked" 
+                BackgroundColor="WhiteSmoke" 
+                TextColor="CadetBlue" />
+
+    </VerticalStackLayout>
+</ContentPage>

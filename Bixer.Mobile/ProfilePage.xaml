@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Bixer.Mobile.ProfilePage"
+             BackgroundColor="#F5F5F5"
+             Title="About me">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Frame BackgroundColor="White" HasShadow="True" CornerRadius="15" Padding="20">
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Border StrokeShape="RoundRectangle 60" HeightRequest="120" WidthRequest="120" BackgroundColor="CadetBlue" HorizontalOptions="Center">
+                        <Label x:Name="InitialsLabel" Text="?" TextColor="White" FontSize="40" FontAttributes="Bold" VerticalOptions="Center" HorizontalOptions="Center" />
+                    </Border>
+                    <Label x:Name="WelcomeLabel" Text="Your name" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" Margin="0,10,0,0"/>
+                    <Label x:Name="UserEmailLabel" TextColor="Gray" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="Grey" HasShadow="True" CornerRadius="15" Padding="20">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Little introduction about you" FontSize="18" FontAttributes="Bold" TextColor="White"/>
+                    <Editor x:Name="DescriptionEditor" Placeholder="" AutoSize="TextChanges" BackgroundColor="WhiteSmoke" HeightRequest="80" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="CadetBlue" HasShadow="True" CornerRadius="15" Padding="20">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Personal information" FontSize="18" TextColor="White" FontAttributes="Bold" Margin="0,0,0,10" />
+
+                    <Label Text="Full name"   FontSize="16" TextColor="White" />
+                    <Entry x:Name="NameEntry" Placeholder="Enter you full name" BackgroundColor="#FAFAFA" TextChanged="OnNameChanged" />
+
+                    <Label Text="Phone number" FontSize="16" TextColor="White" />
+                    <Entry x:Name="PhoneEntry" Placeholder="Ex: +407..." Keyboard="Telephone" BackgroundColor="#FAFAFA" />
+
+                    <Label Text="Employment status" FontSize="16" TextColor="White" />
+                    <Entry x:Name="EducationEntry" Placeholder="Ex: Student " BackgroundColor="#FAFAFA" />
+
+                    <BoxView HeightRequest="1" Color="#EEEEEE" />
+                    <Label Text="Education" FontSize="16"  TextColor="White"/>
+                    <Entry x:Name="HighSchoolEntry" Placeholder="High School" BackgroundColor="#FAFAFA" />
+                    <Entry x:Name="BachelorEntry" Placeholder="Bachelor's Degree" BackgroundColor="#FAFAFA" />
+                    <Entry x:Name="MasterEntry" Placeholder="Master's Degree" BackgroundColor="#FAFAFA" />
+                    <Entry x:Name="CoursesEntry" Placeholder="Courses / Certification" BackgroundColor="#FAFAFA" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="Domain" FontSize="16" TextColor="White" />
+                            <Entry x:Name="DomainEntry" Placeholder="Ex: IT" BackgroundColor="#FAFAFA" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Level" FontSize="16" TextColor="White" />
+                            <Picker x:Name="LevelPicker" BackgroundColor="#FAFAFA">
+                                <Picker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>Junior</x:String>
+                                        <x:String>Middle</x:String>
+                                        <x:String>Senior</x:String>
+                                    </x:Array>
+                                </Picker.ItemsSource>
+                            </Picker>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Label Text="Foreign Languages" FontSize="16" TextColor="White" />
+                    <Entry x:Name="LanguagesEntry" Placeholder="English, French..." BackgroundColor="#FAFAFA" />
+
+                    <Label Text="Hobby-uri" FontSize="16" TextColor="White" />
+                    <Entry x:Name="HobbiesEntry" Placeholder="Fotbal, Muzică..." BackgroundColor="#FAFAFA" />
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="Drive licence" VerticalOptions="Center" FontSize="16" TextColor="White" />
+                        <CheckBox x:Name="HasDriverLicenseCheck" />
+                    </HorizontalStackLayout>
+                    <Entry x:Name="LicenseCategoryEntry" Placeholder="Category" BackgroundColor="#FAFAFA" 
+                           IsVisible="{Binding Source={x:Reference HasDriverLicenseCheck}, Path=IsChecked}" />
+
+                    <Label Text=" Hard skills" FontSize="16" TextColor="White" />
+                    <Entry x:Name="SkillsEntry" Placeholder="Java, SQL..." BackgroundColor="#FAFAFA" TextChanged="OnSkillsTextChanged" />
+
+                    <Label Text="Target country" FontSize="16" TextColor="White"/>
+                    <Picker x:Name="ProfileCountryPicker" BackgroundColor="#FAFAFA">
+                        <Picker.Items>
+                            <x:String>United Kingdom (gb)</x:String>
+                            <x:String>Germany (de)</x:String>
+                            <x:String>France (fr)</x:String>
+                            <x:String>Poland (pl)</x:String>
+                            <x:String>Netherlands (nl)</x:String>
+                            <x:String>Romania (ro)</x:String>
+                            <x:String>Italy (it)</x:String>
+                            <x:String>Spain (es)</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Frame x:Name="SuggestionsFrame" IsVisible="False" Padding="5" CornerRadius="10" BorderColor="#512BD4" BackgroundColor="White">
+                        <CollectionView x:Name="SuggestionsListView" HeightRequest="150">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Label Text="{Binding .}" Padding="10">
+                                        <Label.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnSkillSuggestedTapped" />
+                                        </Label.GestureRecognizers>
+                                    </Label>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Frame>
+
+                    <Button Text="Save profile✅" Clicked="OnSaveProfileClicked" BackgroundColor="Grey" TextColor="White" CornerRadius="25" HeightRequest="50" />
+                    <Button Text="Generate CV (PDF)" Clicked="OnGenerateCVClicked" BackgroundColor="Grey" TextColor="White" CornerRadius="25" HeightRequest="50" />
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

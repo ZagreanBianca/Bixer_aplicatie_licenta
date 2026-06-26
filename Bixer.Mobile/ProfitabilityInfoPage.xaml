@@ -1,0 +1,40 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Bixer.Mobile.ProfitabilityInfoPage"
+             Title="What is the profitability index?">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="15">
+
+            <Label Text="Your guide to the right decision..." 
+                   FontSize="24" FontAttributes="Italic" TextColor="CadetBlue" HorizontalTextAlignment="Center"/>
+
+            <Frame BorderColor="CadetBlue" CornerRadius="10" BackgroundColor="#F9F9F9">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="What does it stand for?💡" FontAttributes="Bold" FontSize="18" TextColor="Grey"/>
+                    <Label Text="The Profitability Index shows you how much you earn for every leu/euro invested in your career (courses, commuting, equipment)."/>
+                </VerticalStackLayout>
+            </Frame>
+            <Frame BorderColor="CadetBlue" CornerRadius="10" BackgroundColor="#F9F9F9">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="How we calculate?" FontAttributes="Bold" FontSize="18" TextColor="Grey"/>
+            <Label Text="Bixer compares your estimated monthly income with the expenses required to get that job. We use the formula:" FontSize="14"/>
+                </VerticalStackLayout>
+            </Frame>
+            <Frame BorderColor="CadetBlue" CornerRadius="30" BackgroundColor="#F9F9F9">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Profitability Index = Net Income / Investment Costs" 
+                   HorizontalOptions="CenterAndExpand" FontAttributes="Bold" TextColor="CadetBlue"/>
+                </VerticalStackLayout>
+            </Frame>
+            <Label Text="Why is it important?" FontAttributes="Bold" FontSize="18" TextColor="IndianRed" />
+            <Label Text="Helps compare two different job offers." TextColor="Grey"/>
+            <Label Text="Over 1.0: Congratulations! The job is profitable." TextColor="MediumSeaGreen"/>
+            <Label Text="Under 1.0: Careful! The investment is higher than what you will earn in the short term." TextColor="IndianRed"/>
+            <Button Text="Understood, go to the calculator. ➔" 
+                    Clicked="OnGoToCalculatorClicked"
+                    BackgroundColor="CadetBlue" TextColor="White" 
+                    CornerRadius="25" HeightRequest="50" Margin="0,20,0,0"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
